@@ -1,10 +1,10 @@
-//your JS code here. If required.
 let blockId = document.getElementById("block_id");
 let colourId = document.getElementById("colour_id");
+
 let changeButton = document.getElementById("change_button");
 let resetButton = document.getElementById("Reset");
 
-let gridItems = document.querySelectorAll(".grid-item");
+let gridItems = document.querySelectorAll("#grid-item");
 
 changeButton.addEventListener("click", function () {
     let id = blockId.value;
@@ -14,11 +14,11 @@ changeButton.addEventListener("click", function () {
         item.style.backgroundColor = "transparent";
     });
 
-    let selectedBlock = document.getElementById(id);
-
-    if (selectedBlock && id >= 1 && id <= 9 && color !== "") {
-        selectedBlock.style.backgroundColor = color;
-    }
+    gridItems.forEach(function (item) {
+        if (item.getAttribute("data-id") === id && id !== "" && color !== "") {
+            item.style.backgroundColor = color;
+        }
+    });
 });
 
 resetButton.addEventListener("click", function () {
